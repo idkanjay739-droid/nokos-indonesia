@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOKOS INDONESIA V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08131f;color:white;font-family:Arial,sans-serif}header{padding:20px;background:#122438;display:flex;justify-content:space-between;align-items:center}.logo,strong{color:#00e6a0}.logo{font-size:21px;font-weight:bold}.container{max-width:550px;margin:auto;padding:20px}.card{background:#14263a;padding:20px;border-radius:14px;margin:15px 0;border:1px solid #294258}h2{margin:0 0 15px}button{background:#00d995;color:#052116;border:0;padding:14px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px;cursor:pointer}.secondary{background:#294258;color:white}.small,footer{font-size:13px;color:#a9bcca;line-height:1.6}.hidden{display:none}.stat{display:inline-block;width:48%;background:#20384c;padding:15px;border-radius:10px}.stat strong{display:block;font-size:23px}.service{display:flex;justify-content:space-between;align-items:center}footer{text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="logo">⚡ NOKOS ID</div><div>🇮🇩 Indonesia</div></header>
+<main class="container">
+<section id="home"><div class="card"><h2>NOKOS INDONESIA</h2><p class="small">Demo layanan nomor virtual Indonesia</p><button onclick="show('dashboard')">MASUK KE DEMO</button><button class="secondary" onclick="show('admin')">DASHBOARD ADMIN DEMO</button></div></section>
+<section id="dashboard" class="hidden"><h2>Dashboard Pengguna</h2><div class="card"><div class="stat"><strong>Rp0</strong>Saldo demo</div> <div class="stat"><strong>0</strong>Nomor aktif</div></div>
+<div class="card"><div class="service"><h3>🟢 WhatsApp</h3><strong>GRATIS</strong></div><p class="small">Indonesia +62 · Demo</p><button onclick="requestDemo('WhatsApp')">AMBIL NOMOR DEMO</button></div>
+<div class="card"><div class="service"><h3>✈️ Telegram</h3><strong>GRATIS</strong></div><p class="small">Indonesia +62 · Demo</p><button onclick="requestDemo('Telegram')">AMBIL NOMOR DEMO</button></div>
+<div class="card"><h3>Riwayat</h3><p id="history" class="small">Belum ada permintaan.</p></div><button class="secondary" onclick="show('home')">KEMBALI</button></section>
+<section id="admin" class="hidden"><h2>Dashboard Admin Demo</h2><div class="card"><p>Permintaan demo: <strong id="count">0</strong></p><p>Nomor aktif: <strong>0</strong></p></div><button class="secondary" onclick="show('home')">KEMBALI</button></section>
+<p class="small">Simulasi saja. Tidak menyediakan nomor telepon atau OTP asli. Data hanya selama halaman terbuka.</p>
+</main><footer>© NOKOS INDONESIA · Demo</footer>
+<script>
+const requests=[];
+function show(id){['home','dashboard','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function requestDemo(service){requests.push(service);document.getElementById('history').textContent=requests.map((s,i)=>`${i+1}. ${s} — Demo`).join(' | ');document.getElementById('count').textContent=requests.length;alert('Permintaan demo berhasil. Nomor asli belum tersedia.');}
+</script>
+</body></html>
